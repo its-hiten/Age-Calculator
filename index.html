@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoAge // The Ultimate Age Calculator & Life Dashboard</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background mesh -->
+    <div class="bg-gradient-mesh" id="bg-mesh"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                    </svg>
+                </div>
+                <h1>ChronoAge</h1>
+            </div>
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light/dark theme">
+                <!-- Moon icon -->
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+                <!-- Sun icon -->
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+        </header>
+
+        <main class="main-card">
+            <!-- Form Section -->
+            <form id="age-form" novalidate>
+                <div class="input-grid">
+                    <div class="input-wrapper" id="wrapper-day">
+                        <label for="input-day">Day</label>
+                        <input type="number" id="input-day" placeholder="DD" min="1" max="31" required autocomplete="off">
+                        <span class="error-text" id="error-day">This field is required</span>
+                    </div>
+                    <div class="input-wrapper" id="wrapper-month">
+                        <label for="input-month">Month</label>
+                        <input type="number" id="input-month" placeholder="MM" min="1" max="12" required autocomplete="off">
+                        <span class="error-text" id="error-month">This field is required</span>
+                    </div>
+                    <div class="input-wrapper" id="wrapper-year">
+                        <label for="input-year">Year</label>
+                        <input type="number" id="input-year" placeholder="YYYY" min="1000" max="9999" required autocomplete="off">
+                        <span class="error-text" id="error-year">This field is required</span>
+                    </div>
+                </div>
+
+                <div class="submit-divider">
+                    <hr>
+                    <button type="submit" id="btn-submit" aria-label="Calculate age">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <polyline points="19 12 12 19 5 12"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Results Showcase -->
+            <section class="results-container">
+                <div class="result-row">
+                    <span class="result-value" id="res-years">- -</span>
+                    <span class="result-label">years</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-value" id="res-months">- -</span>
+                    <span class="result-label">months</span>
+                </div>
+                <div class="result-row">
+                    <span class="result-value" id="res-days">- -</span>
+                    <span class="result-label">days</span>
+                </div>
+            </section>
+
+            <!-- Additional Insights Dashboard (Initially Hidden or subtle placeholder) -->
+            <section class="dashboard-insight hidden" id="dashboard-insight">
+                <h2 class="section-title">Your Life Insights</h2>
+                
+                <div class="insight-grid">
+                    <!-- Next Birthday Countdown Card -->
+                    <div class="insight-card bday-card">
+                        <div class="insight-icon">🎉</div>
+                        <div class="insight-details">
+                            <h3>Next Birthday In</h3>
+                            <div class="countdown-display">
+                                <div class="countdown-unit">
+                                    <span id="countdown-months">0</span>
+                                    <label>Months</label>
+                                </div>
+                                <div class="countdown-sep">:</div>
+                                <div class="countdown-unit">
+                                    <span id="countdown-days">0</span>
+                                    <label>Days</label>
+                                </div>
+                            </div>
+                            <p class="bday-day-name" id="bday-day-name">Turning X on a weekday</p>
+                        </div>
+                    </div>
+
+                    <!-- Zodiac & Horoscope Card -->
+                    <div class="insight-card zodiac-card">
+                        <div class="insight-icon" id="zodiac-emoji">✨</div>
+                        <div class="insight-details">
+                            <h3>Zodiac Sign</h3>
+                            <span class="zodiac-name" id="zodiac-name">Searching...</span>
+                            <span class="zodiac-element" id="zodiac-element">Element: - -</span>
+                            <p class="zodiac-traits" id="zodiac-traits">Enter your DOB to unlock your zodiac traits.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Life Progress Visualization Card -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h3>Life Journey Progress</h3>
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-caption" id="progress-caption">Based on a 80-year lifespan expectation. Enjoy every moment!</p>
+                </div>
+
+                <!-- Fun Quick Stats List -->
+                <div class="stats-panel">
+                    <h3>Life Counter Benchmarks</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-weeks">- -</span>
+                            <label class="stat-label">Total Weeks Lived</label>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-hours">- -</span>
+                            <label class="stat-label">Total Hours</label>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-sleep">- -</span>
+                            <label class="stat-label">Hours of Sleep 💤</label>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-heart">- -</span>
+                            <label class="stat-label">Est. Heartbeats ❤️</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
